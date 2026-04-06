@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Panel – RIT Repository</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav>
+    <h1>📚 RIT Repository – Admin Panel</h1>
+    <div>
+      <span id="welcome-msg"></span>
+      <button onclick="window.location.href='dashboard.html'">Dashboard</button>
+      <button onclick="logout()">Logout</button>
+    </div>
+  </nav>
+
+  <div class="container">
+
+    <!-- Add New User -->
+    <div class="card">
+      <h3>Add New Student / Faculty</h3>
+      <input type="text" id="new-name" placeholder="Full Name">
+      <input type="email" id="new-email" placeholder="Email Address">
+      <input type="password" id="new-password" placeholder="Password">
+      <select id="new-role">
+        <option value="student">Student</option>
+        <option value="faculty">Faculty</option>
+      </select>
+      <select id="new-department">
+        <option value="">Select Department</option>
+        <option>CSBS</option><option>CSE</option><option>ECE</option>
+        <option>EEE</option><option>MECH</option><option>CIVIL</option>
+      </select>
+      <button onclick="addUser()">Add User</button>
+      <p id="add-msg"></p>
+    </div>
+
+    <!-- Users List -->
+    <div class="card">
+      <h3>All Users</h3>
+      <div id="users-list"></div>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+  <script>loadAdmin();</script>
+</body>
+</html>

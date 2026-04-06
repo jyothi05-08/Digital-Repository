@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard – RIT Repository</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav>
+    <h1>📚 RIT Digital Repository</h1>
+    <div>
+      <span id="welcome-msg"></span>
+      <button onclick="logout()">Logout</button>
+    </div>
+  </nav>
+  <div class="container">
+    <div id="upload-section" class="card hidden">
+      <h3>Upload Resource</h3>
+      <input type="text" id="title" placeholder="Resource Title">
+      <select id="department">
+        <option value="">Select Department</option>
+        <option>CSE</option>
+<option>AIDS</option>
+<option>AIML</option>
+<option>ECE</option>
+<option>EEE</option>
+<option>MECH</option>
+<option>CIVIL</option>
+<option>IT</option>
+      </select>
+      <input type="text" id="subject" placeholder="Subject Name">
+      <select id="type">
+        <option value="study_material">Study Material</option>
+        <option value="question_paper">Question Paper</option>
+        <option value="video">Video</option>
+      </select>
+      <input type="file" id="file">
+      <button onclick="uploadResource()">Upload</button>
+      <p id="upload-msg"></p>
+    </div>
+    <div class="card">
+      <h3>Search Resources</h3>
+      <input type="text" id="search" placeholder="Search by title or subject...">
+      <select id="filter-dept">
+        <option value="">All Departments</option>
+       <option>CSBS</option>
+<option>CSE</option>
+<option>AIDS</option>
+<option>AIML</option>
+<option>ECE</option>
+<option>EEE</option>
+<option>MECH</option>
+<option>CIVIL</option>
+<option>IT</option>
+      </select>
+      <select id="filter-type">
+        <option value="">All Types</option>
+        <option value="study_material">Study Material</option>
+        <option value="question_paper">Question Paper</option>
+        <option value="video">Video</option>
+      </select>
+      <button onclick="fetchResources()">Search</button>
+    </div>
+    <div id="results" class="card">
+      <h3>Resources</h3>
+      <div id="resource-list"></div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+  <script>loadDashboard();</script>
+</body>
+</html>

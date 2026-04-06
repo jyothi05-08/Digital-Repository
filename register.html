@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Register – RIT Repository</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+      display: flex; align-items: center; justify-content: center;
+      padding: 30px 16px;
+    }
+
+    .register-wrapper {
+      background: white; border-radius: 20px;
+      width: 100%; max-width: 520px;
+      padding: 40px; box-shadow: 0 25px 60px rgba(0,0,0,0.4);
+    }
+
+    .top { text-align: center; margin-bottom: 28px; }
+    .top .logo { font-size: 40px; }
+    .top h2 { font-size: 22px; color: #1a237e; margin-top: 8px; }
+    .top p  { font-size: 13px; color: #888; margin-top: 4px; }
+
+    .row { display: flex; gap: 12px; }
+    .row .input-group { flex: 1; }
+
+    .input-group { margin-bottom: 14px; }
+    .input-group label {
+      display: block; font-size: 11px; font-weight: 600;
+      color: #555; margin-bottom: 5px;
+      text-transform: uppercase; letter-spacing: .5px;
+    }
+    .input-group input,
+    .input-group select {
+      width: 100%; padding: 11px 14px;
+      border: 1.5px solid #e0e0e0; border-radius: 10px;
+      font-size: 13px; outline: none; transition: border-color .2s;
+      background: white;
+    }
+    .input-group input:focus,
+    .input-group select:focus { border-color: #1a237e; }
+
+    .role-select {
+      display: flex; gap: 10px; margin-bottom: 14px;
+    }
+    .role-btn {
+      flex: 1; padding: 10px; border: 2px solid #e0e0e0;
+      border-radius: 10px; background: white; cursor: pointer;
+      font-size: 13px; font-weight: 600; color: #888;
+      transition: all .2s; text-align: center;
+    }
+    .role-btn.active.student { border-color: #e65100; color: #e65100; background: #fff3e0; }
+    .role-btn.active.admin   { border-color: #1a237e; color: #1a237e; background: #e8eaf6; }
+
+    .student-fields { display: block; }
+    .admin-fields   { display: none;  }
+
+    .error-box {
+      display: none; background: #ffeaea;
+      border: 1px solid #ffb3b3; color: #c62828;
+      border-radius: 10px; padding: 10px 14px;
+      font-size: 13px; margin-bottom: 14px; text-align: center;
+    }
+    .error-box.show { display: block; }
+
+    .success-box {
+      display: none; background: #e8f5e9;
+      border: 1px solid #a5d6a7; color: #2e7d32;
+      border-radius: 10px; padding: 10px 14px;
+      font-size: 13px; margin-bottom: 14px; text-align: center;
+    }
+    .success-box.show { display: block; }
+
+    .register-btn {
+      width: 100%; padding: 13px;
+      background: linear-gradient(135deg, #1a237e, #4a148c);
+      color: white; border: none; border-radius: 10px;
+      font-size: 15px; font-weight: 600; cursor: pointer;
+      transition: opacity .2s; margin-top: 4px;
+    }
+    .register-btn:hover { opacity: 0.9; }
+    .register-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .login-link {
+      text-align: center; margin-top: 16px;
+      font-size: 13px; color: #888;
+    }
+    .login-link a { color: #1a237e; font-weight: 600; text-decoration: none; }
+  </style>
+</head>
+<body>
+
+<div class="register-wrapper">
+
+  <div class="top">
+    <div class="logo">📚</div>
+    <h2>Create Account</h2>
+    <p>RIT Digital Repository Library</p>
+  </div>
+
+  <!-- Role Select -->
+  <div style="margin-bottom:6px;">
+    <label style="font-size:11px;font-weight:600;color:#555;text-transform:uppercase;letter-spacing:.5px;">Register As</label>
+  </div>
+  <div class="role-select">
+    <button class="role-btn student active" onclick="selectRole('student')">🎓 Student</button>
+    <button class="role-btn admin"   onclick="selectRole('admin')">👤 Admin</button>
+  </div>
+
+  <div class="error-box"   id="error-box"></div>
+  <div class="success-box" id="success-box"></div>
+
+  <!-- Common Fields -->
+  <div class="row">
+    <div class="input-group">
+      <label>Full Name</label>
+      <input type="text" id="name" placeholder="Your full name">
+    </div>
+    <div class="input-group">
+      <label>Department</label>
+      <select id="department">
+        <option value="">Select</option>
+        <option>CSBS</option>
+<option>CSE</option>
+<option>AIDS</option>
+<option>AIML</option>
+<option>ECE</option>
+<option>EEE</option>
+<option>MECH</option>
+<option>CIVIL</option>
+<option>IT</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="input-group">
+    <label>Email Address</label>
+    <input type="email" id="email" placeholder="yourname@rit.edu">
+  </div>
+
+  <!-- Student Fields -->
+  <div class="student-fields" id="student-fields">
+    <div class="row">
+      <div class="input-group">
+        <label>Register Number</label>
+        <input type="text" id="reg-no" placeholder="e.g. 2117230080003">
+      </div>
+      <div class="input-group">
+        <label>Year</label>
+        <select id="year">
+          <option value="">Select Year</option>
+          <option>1st Year</option>
+          <option>2nd Year</option>
+          <option>3rd Year</option>
+          <option>4th Year</option>
+        </select>
+      </div>
+    </div>
+    <div class="input-group">
+      <label>Section</label>
+      <select id="section">
+        <option value="">Select Section</option>
+        <option>A</option><option>B</option><option>C</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Admin Fields -->
+  <div class="admin-fields" id="admin-fields">
+    <div class="input-group">
+      <label>Admin Secret Key</label>
+      <input type="password" id="secret-key" placeholder="Enter admin secret key">
+    </div>
+  </div>
+
+  <!-- Password -->
+  <div class="row">
+    <div class="input-group">
+      <label>Password</label>
+      <input type="password" id="password" placeholder="Create password">
+    </div>
+    <div class="input-group">
+      <label>Confirm Password</label>
+      <input type="password" id="confirm-password" placeholder="Repeat password">
+    </div>
+  </div>
+
+  <button class="register-btn" id="reg-btn" onclick="register()">Create Account</button>
+
+  <div class="login-link">
+    Already have an account? <a href="index.html">Login Here</a>
+  </div>
+
+</div>
+
+<script>
+let selectedRole = 'student';
+
+function selectRole(role) {
+  selectedRole = role;
+  document.querySelectorAll('.role-btn').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+  document.getElementById('student-fields').style.display = role === 'student' ? 'block' : 'none';
+  document.getElementById('admin-fields').style.display   = role === 'admin'   ? 'block' : 'none';
+}
+
+async function register() {
+  const name     = document.getElementById("name").value.trim();
+  const email    = document.getElementById("email").value.trim();
+  const dept     = document.getElementById("department").value;
+  const password = document.getElementById("password").value;
+  const confirm  = document.getElementById("confirm-password").value;
+
+  const errorBox   = document.getElementById("error-box");
+  const successBox = document.getElementById("success-box");
+  const btn        = document.getElementById("reg-btn");
+
+  errorBox.classList.remove("show");
+  successBox.classList.remove("show");
+
+  // Validations
+  if (!name || !email || !dept || !password || !confirm) {
+    errorBox.textContent = "❌ Please fill all required fields!";
+    errorBox.classList.add("show"); return;
+  }
+  if (password !== confirm) {
+    errorBox.textContent = "❌ Passwords do not match!";
+    errorBox.classList.add("show"); return;
+  }
+  if (password.length < 6) {
+    errorBox.textContent = "❌ Password must be at least 6 characters!";
+    errorBox.classList.add("show"); return;
+  }
+
+  // Admin secret key check
+  if (selectedRole === 'admin') {
+    const secretKey = document.getElementById("secret-key").value;
+    if (secretKey !== "RIT@Admin2025") {
+      errorBox.textContent = "❌ Invalid admin secret key!";
+      errorBox.classList.add("show"); return;
+    }
+  }
+
+  // Student extra fields
+  let regNo = "", year = "", section = "";
+  if (selectedRole === 'student') {
+    regNo   = document.getElementById("reg-no").value.trim();
+    year    = document.getElementById("year").value;
+    section = document.getElementById("section").value;
+    if (!regNo || !year || !section) {
+      errorBox.textContent = "❌ Please fill all student details!";
+      errorBox.classList.add("show"); return;
+    }
+  }
+
+  btn.textContent = "Creating account...";
+  btn.disabled = true;
+
+  try {
+    const res = await fetch("backend/register.php", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name, email, password, role: selectedRole, department: dept, reg_no: regNo, year, section })
+    });
+    const data = await res.json();
+
+    if (data.success) {
+      successBox.textContent = "✅ Account created! Redirecting to login...";
+      successBox.classList.add("show");
+      setTimeout(() => window.location.href = "index.html", 2000);
+    } else {
+      errorBox.textContent = "❌ " + data.message;
+      errorBox.classList.add("show");
+      btn.textContent = "Create Account";
+      btn.disabled = false;
+    }
+  } catch (err) {
+    errorBox.textContent = "⚠️ Server error. Make sure XAMPP is running!";
+    errorBox.classList.add("show");
+    btn.textContent = "Create Account";
+    btn.disabled = false;
+  }
+}
+</script>
+
+</body>
+</html>
